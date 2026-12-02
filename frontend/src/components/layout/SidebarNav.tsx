@@ -13,6 +13,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { useAccessibilityStore } from '../../stores/accessibilityStore';
+import { useAuthStore } from '../../stores/authStore';
 import { cn } from '../../lib/utils';
 
 interface NavItem {
@@ -24,7 +25,11 @@ interface NavItem {
 
 export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const profile = useAccessibilityStore((s) => s.presentationProfile);
-  const simplified = useAccessibilityStore((s) => s.simplifiedNavigation);
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+  const userRoles = user?.roles ?? [];
+  const isGuardian = userRoles.includes('ROLE_PARENT_OR_GUARDIAN') || userRoles.includes('ROLE_ADMIN');
+  const isAdmin = userRoles.includes('ROLE_ADMIN');
 
   const navItems: NavItem[] = [
     { name: 'My Space', href: '/app', icon: LayoutDashboard },
@@ -34,6 +39,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
     { name: 'My Growth', href: '/app/progress', icon: TrendingUp },
     { name: 'AI Learning Guide', href: '/app/assistant', icon: Sparkles },
     { name: 'My Comfort', href: '/app/comfort', icon: Sliders },
+    ...(isGuardian ? [{ name: 'Guardian Portal', href: '/app/guardian', icon: UserCheck }] : []),
+    ...(isAdmin ? [{ name: 'Admin Console', href: '/app/admin', icon: ShieldCheck }] : []),
   ];
 
   return (
@@ -95,11 +102,22 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
             🦉
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-bold text-foreground truncate">Alex Rivera</div>
+            <div className="text-xs font-bold text-foreground truncate">
+              {user?.displayName || 'NeuroNest Explorer'}
+            </div>
             <div className="text-[10px] text-muted-foreground truncate capitalize">
               {profile.toLowerCase().replace('_', ' ')}
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => logout()}
+            title="Sign out"
+            aria-label="Sign out"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-cream-200 transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </aside>

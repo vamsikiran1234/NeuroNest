@@ -62,8 +62,22 @@ export default function App() {
           <Route path="routines" element={<RoutinesPage />} />
           <Route path="progress" element={<ProgressPage />} />
           <Route path="assistant" element={<AIAssistantPage />} />
-          <Route path="guardian" element={<GuardianPortalPage />} />
-          <Route path="admin" element={<AdminDashboardPage />} />
+          <Route
+            path="guardian"
+            element={
+              <ProtectedRoute allowedRoles={['ROLE_PARENT_OR_GUARDIAN', 'ROLE_ADMIN']}>
+                <GuardianPortalPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="admin"
+            element={
+              <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                <AdminDashboardPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="comfort" element={<ComfortPage />} />
         </Route>
 
