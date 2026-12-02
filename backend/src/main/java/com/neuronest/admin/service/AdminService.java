@@ -4,7 +4,6 @@ import com.neuronest.admin.dto.*;
 import com.neuronest.admin.entity.AuditLog;
 import com.neuronest.admin.repository.AuditLogRepository;
 import com.neuronest.ai.repository.AiInteractionMetadataRepository;
-import com.neuronest.auth.entity.Role;
 import com.neuronest.auth.entity.User;
 import com.neuronest.auth.repository.UserRepository;
 import com.neuronest.games.repository.GameSessionRepository;

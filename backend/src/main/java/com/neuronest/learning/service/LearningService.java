@@ -1,11 +1,9 @@
 package com.neuronest.learning.service;
 
-import com.neuronest.auth.entity.User;
 import com.neuronest.auth.repository.UserRepository;
 import com.neuronest.common.exception.AppException;
 import com.neuronest.learning.dto.LearningArticleDto;
 import com.neuronest.learning.dto.LearningCategoryDto;
-import com.neuronest.learning.entity.LearningCategory;
 import com.neuronest.learning.entity.LearningContent;
 import com.neuronest.learning.entity.SavedLearningContent;
 import com.neuronest.learning.repository.LearningCategoryRepository;

@@ -1,7 +1,5 @@
 package com.neuronest.guardian.service;
 
-import com.neuronest.auth.entity.Role;
-import com.neuronest.auth.entity.RoleName;
 import com.neuronest.auth.entity.User;
 import com.neuronest.auth.repository.UserRepository;
 import com.neuronest.common.exception.AppException;

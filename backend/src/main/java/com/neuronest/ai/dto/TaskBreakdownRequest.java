@@ -1,7 +1,6 @@
 package com.neuronest.ai.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import java.util.List;
 
 public class TaskBreakdownRequest {
 

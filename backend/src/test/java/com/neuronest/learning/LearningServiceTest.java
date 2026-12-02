@@ -4,7 +4,6 @@ import com.neuronest.auth.entity.Role;
 import com.neuronest.auth.entity.RoleName;
 import com.neuronest.auth.entity.User;
 import com.neuronest.auth.repository.UserRepository;
-import com.neuronest.common.exception.AppException;
 import com.neuronest.learning.dto.LearningArticleDto;
 import com.neuronest.learning.entity.LearningCategory;
 import com.neuronest.learning.entity.LearningContent;
