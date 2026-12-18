@@ -1,0 +1,3 @@
+@echo off
+echo Starting NeuroNest PostgreSQL on port 5433...
+"C:\Program Files\PostgreSQL\18\bin\postgres.exe" -D "%~dp0.pgdata" -p 5433
