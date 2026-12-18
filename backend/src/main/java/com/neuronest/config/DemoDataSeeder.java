@@ -100,9 +100,10 @@ public class DemoDataSeeder implements CommandLineRunner {
             user.setAccountStatus("ACTIVE");
             user.setEmailVerified(true);
             user.setRoles(Collections.singleton(role));
-            User savedUser = userRepository.save(user);
+            User savedUser = userRepository.saveAndFlush(user);
 
             UserProfile profile = new UserProfile(savedUser);
+            profile.setUserId(null); // Ensure JPA persist() is used with @MapsId
             profile.setPresentationProfile(presentationProfile);
             profile.setOnboardingCompleted(true);
             profileRepository.save(profile);
